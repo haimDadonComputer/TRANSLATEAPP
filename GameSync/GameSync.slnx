@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/App/">
+    <Project Path="App/GameSync.csproj" />
+  </Folder>
+  <Project Path="Core/Core.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

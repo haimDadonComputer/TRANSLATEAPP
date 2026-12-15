@@ -1,0 +1,171 @@
+<Window x:Class="GameSync.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:GameSync"
+ Title="GameSync" Width="1010" Height="810" MinWidth="810" MinHeight="610"
+ FontFamily="Segoe UI" FontSize="15" FlowDirection="LeftToRight" Background="#F4F6FA" Foreground="#18263D" UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Blue" Color="#245BD8"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#253957"/>
+   <Setter Property="BorderBrush" Value="#D4DDEB"/><Setter Property="Padding" Value="13,7"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="3"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="{TemplateBinding Padding}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#245BD8"/><Setter TargetName="Box" Property="Opacity" Value=".83"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".64"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".48"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Blue}"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Blue}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="TabItem">
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+    <Border x:Name="Line" BorderThickness="0,0,0,3" BorderBrush="Transparent" Background="Transparent" Padding="20,12" Cursor="Hand">
+     <ContentPresenter ContentSource="Header"/>
+    </Border>
+    <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#245BD8"/><Setter TargetName="Line" Property="BorderBrush" Value="#245BD8"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="16"/>
+  </Style>
+  <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="35"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="9,4"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="8,6"/><Setter Property="Margin" Value="4"/><Setter Property="BorderBrush" Value="#CBD5E4"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="Margin" Value="6,10"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style TargetType="RadioButton"><Setter Property="Margin" Value="6,10,14,10"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="4,4,4,9"/></Style>
+  <Style x:Key="Note" TargetType="TextBlock"><Setter Property="Foreground" Value="#50617A"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="4,6"/></Style>
+  <Style x:Key="LTR" TargetType="TextBlock"><Setter Property="FlowDirection" Value="LeftToRight"/><Setter Property="Margin" Value="7,0"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/></Style>
+ </Window.Resources>
+ <Grid Background="#F4F6FA"><DockPanel FlowDirection="RightToLeft">
+  <Border DockPanel.Dock="Top" Background="White" BorderThickness="0,0,0,1" BorderBrush="#E0E6F0" Padding="26,12">
+   <Grid>
+    <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Left">
+     <Border Width="32" Height="32" Background="{StaticResource Blue}" CornerRadius="9">
+      <Path Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 8,10 H24 V21 H8 Z M11,17 H15 M17,17 H21"/>
+     </Border>
+     <TextBlock Text="GameSync" FontSize="21" FontWeight="Bold" Margin="10,0" VerticalAlignment="Center"/>
+    </StackPanel>
+    <TextBlock HorizontalAlignment="Right" Text="תרגום כתוביות בזמן אמת" Foreground="#53657F" VerticalAlignment="Center"/>
+   </Grid>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Background="White" Padding="24,12" BorderBrush="#DDE4F0" BorderThickness="0,1,0,0">
+   <DockPanel>
+    <Button x:Name="Toggle" DockPanel.Dock="Left" Content="{Binding Action}" Command="{Binding Switch}" Width="144" FontSize="17" Style="{StaticResource Action}"/>
+    <StackPanel HorizontalAlignment="Right" x:Name="Neutral" Focusable="True" VerticalAlignment="Center">
+     <TextBlock Text="{Binding Status}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <TextBlock Text="{Binding Scope}" FontSize="13" Foreground="#526580" Margin="0,3,0,0"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <TabControl x:Name="Tabs" Background="White" Margin="24,3,24,15" BorderBrush="#DFE5EE" Padding="16" SelectionChanged="TabChanged">
+   <TabItem Header="הגדרות לכידה">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel>
+      <DockPanel>
+       <Button Content="זיהוי צגים" Click="Identify" DockPanel.Dock="Left" IsEnabled="{Binding Editable}"/>
+       <Button Content="רענון תצוגה" Click="RefreshPreview" DockPanel.Dock="Left" IsEnabled="{Binding Editable}"/>
+       <TextBlock Text="צג ללכידה" VerticalAlignment="Center" Margin="4,0,12,0" FontWeight="SemiBold"/>
+       <ComboBox Name="Screens" SelectionChanged="SelectDisplay" IsEnabled="{Binding Editable}"/>
+      </DockPanel>
+      <StackPanel Orientation="Horizontal" IsEnabled="{Binding Editable}">
+       <RadioButton Name="Full" Content="כל המסך" IsChecked="True" Checked="ScopeChanged"/>
+       <RadioButton Name="Regions" Content="אזורים נבחרים" Checked="ScopeChanged"/>
+       <TextBlock Text="גררו לסימון אזור. גררו פינה לשינוי הגודל." VerticalAlignment="Center" Foreground="#53657F"/>
+      </StackPanel>
+      <Border Background="#172338" CornerRadius="9" Height="310" Margin="4,5" ClipToBounds="True">
+       <Grid FlowDirection="LeftToRight">
+        <TextBlock Name="PreviewHint" Text="בחרו צג כדי להציג תצוגה מקדימה" Foreground="#CFD9EA" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Image Name="PreviewImage" Stretch="Uniform"/>
+        <Canvas Name="Surface" Background="Transparent" ClipToBounds="True" IsEnabled="{Binding Editable}" SizeChanged="SurfaceSize" MouseLeftButtonDown="Press" MouseLeftButtonUp="Release" MouseMove="Drag"/>
+       </Grid>
+      </Border>
+      <WrapPanel IsEnabled="{Binding Editable}">
+       <Button Content="+  פס כתוביות תחתון" Click="AddStrip"/>
+       <ComboBox Name="Areas" DisplayMemberPath="Name" Width="175" SelectionChanged="AreaChanged"/>
+       <Button Content="שינוי שם" Click="Rename"/>
+       <Button Content="הסרה" Click="RemoveArea"/>
+       <Button Content="ניקוי הכול" Click="ClearAreas"/>
+      </WrapPanel>
+      <TextBlock Style="{StaticResource Note}" Text="לכידת מסך מלא עלולה לכלול הודעות פרטיות. אפשר להגביל אזורים, לכבות איסוף בהגדרות ולבדוק את הטקסט לפני ייצוא."/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="מילון">
+    <DockPanel>
+     <WrapPanel DockPanel.Dock="Top">
+      <TextBlock Text="חיפוש" VerticalAlignment="Center" Margin="4"/>
+      <TextBox Name="Search" Width="200" TextChanged="FilterChanged" ToolTip="אנגלית או עברית"/>
+      <ComboBox Name="Filter" SelectedIndex="0" Width="126" SelectionChanged="FilterChanged">
+       <ComboBoxItem>הכול</ComboBoxItem><ComboBoxItem>חסרים</ComboBoxItem><ComboBoxItem>מתורגמים</ComboBoxItem><ComboBoxItem>לבדיקה</ComboBoxItem><ComboBoxItem>ידניים</ComboBoxItem>
+      </ComboBox>
+      <Button Content="הוספה" Click="AddWord" Style="{StaticResource Action}"/>
+      <Button Content="ייבוא" Click="Import"/>
+      <Button Content="ייצוא" Click="Export"/>
+      <Button Content="ביטול ייבוא" Click="Undo"/>
+     </WrapPanel>
+     <DockPanel DockPanel.Dock="Bottom" Margin="0,7,0,0">
+      <Button Content="הקודם" Name="Previous" Click="PrevPage" DockPanel.Dock="Left"/>
+      <Button Content="הבא" Name="Next" Click="NextPage" DockPanel.Dock="Left"/>
+      <Button Content="עריכה" Click="EditWord"/><Button Content="פיצול" Click="SplitWord"/>
+      <Button Content="איחוד" Click="MergeWords"/><Button Content="מחיקה" Click="DeleteWord"/>
+      <TextBlock Name="PageLabel" VerticalAlignment="Center" Margin="10,0"/>
+     </DockPanel>
+     <DataGrid Name="Table" AutoGenerateColumns="False" CanUserSortColumns="False" IsReadOnly="True" HeadersVisibility="Column" RowHeight="40" ColumnHeaderHeight="37" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E1E7F0" BorderBrush="#DCE4F0" AlternatingRowBackground="#F7F9FC" Background="White" Margin="4,9,4,0" MouseDoubleClick="EditWord">
+      <DataGrid.Resources>
+       <Style TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="10,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/></Style>
+      </DataGrid.Resources>
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="מקור" Binding="{Binding Source}" Width="*" ElementStyle="{StaticResource LTR}"/>
+       <DataGridTextColumn Header="תרגום" Binding="{Binding He}" Width="*"/>
+       <DataGridTextColumn Header="מצב" Binding="{Binding State}" Width="94"/>
+       <DataGridTextColumn Header="הופעות" Binding="{Binding Hits}" Width="85"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </TabItem>
+   <TabItem Header="הגדרות">
+    <DockPanel>
+     <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <Button Content="שמירה" Click="SaveStyle" Style="{StaticResource Action}" Width="106"/>
+      <Button Content="ביטול" Click="CancelStyle"/>
+      <Button Content="שחזור ברירות מחדל" Click="Defaults"/>
+     </WrapPanel>
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <Border Background="#293B55" Height="127" CornerRadius="10" FlowDirection="LeftToRight" Margin="4">
+        <Grid>
+         <TextBlock Text="GameSync" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="#B1C0D7"/>
+         <local:Ink x:Name="Example"/>
+        </Grid>
+       </Border>
+       <TextBlock Text="השינויים חלים על הדוגמה בלבד עד לשמירה." Style="{StaticResource Note}"/>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,10,0">
+         <TextBlock Text="מראה הכתוביות" Style="{StaticResource Title}"/>
+         <TextBlock Margin="4" Text="{Binding ElementName=FontScale,Path=Value,StringFormat=גודל ביחס לגובה הצג  {0:0.0}%}"/>
+         <Slider Name="FontScale" Minimum="1.5" Maximum="6" TickFrequency=".25" IsSnapToTickEnabled="True" Margin="4,7" ValueChanged="SampleChanged"/>
+         <ComboBox Name="Colors" SelectionChanged="SampleChanged"><ComboBoxItem Tag="#FFFFFF">לבן</ComboBoxItem><ComboBoxItem Tag="#FFE173">צהוב בהיר</ComboBoxItem><ComboBoxItem Tag="#AAEDFF">תכלת</ComboBoxItem></ComboBox>
+         <CheckBox Name="Outline" Content="קו מתאר כהה" Click="SampleChanged"/>
+         <TextBlock Text="אטימות הרקע · אפס לכיבוי" Margin="4"/>
+         <Slider Name="OpacityScale" Maximum="1" Margin="4,9" ValueChanged="SampleChanged"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+         <TextBlock Text="מיקום ועיבוד" Style="{StaticResource Title}"/>
+         <ComboBox Name="Position" SelectionChanged="SampleChanged"><ComboBoxItem>מעל המקור כשאפשר</ComboBoxItem><ComboBoxItem>מתחת למקור</ComboBoxItem><ComboBoxItem>פס תחתון קבוע</ComboBoxItem></ComboBox>
+         <ComboBox Name="Speed"><ComboBoxItem>חסכוני · עד 1.8 דגימות בשנייה</ComboBoxItem><ComboBoxItem>מאוזן · עד 4 דגימות בשנייה</ComboBoxItem><ComboBoxItem>מהיר · עד 10 דגימות בשנייה</ComboBoxItem></ComboBox>
+         <CheckBox Name="Collect" Content="איסוף קטעים חסרים למילון"/>
+         <CheckBox Name="Partial" Content="הצגת תרגום חלקי עם סימן השמטה"/>
+        </StackPanel>
+       </Grid>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+   </TabItem>
+  </TabControl>
+ </DockPanel></Grid>
+</Window>

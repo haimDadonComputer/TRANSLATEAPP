@@ -1,0 +1,15 @@
+GameSync desktop runtime
+
+.NET 10 and WPF, Microsoft.Data.Sqlite, Microsoft.Extensions (MIT, .NET Foundation and contributors)
+https://github.com/dotnet/runtime
+https://github.com/dotnet/wpf
+https://github.com/dotnet/efcore
+SQLitePCLRaw 3.0.5 (Apache 2.0, Copyright 2014-2025 SourceGear, LLC)
+SQLite 3.53.4 (public domain)
+TesseractOCR 5.5.8 (Kees van Spelde), Tesseract 5.5.5 (Apache 2.0), Leptonica 1.87.0
+https://github.com/Sicos1977/TesseractOCR
+English trained data (Apache 2.0)
+https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd
+Microsoft Visual C++ x64 redistributable runtime (VC.rtf)
+Source installer https://aka.ms/vs/17/release/vc_redist.x64.exe
+SHA256 CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B
